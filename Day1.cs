@@ -10,20 +10,6 @@ namespace AoC26
     internal static class Day1
     {
 
-        static int GetRotation(string instruction) {
-
-            if (instruction[..1] == "R") { return 1; }
-            return -1;
-        }
-
-        static int RotateDial(int dialStartPoint, int ticks, int directionMod = 1) {
-            int dialPoint = dialStartPoint;
-
-            dialPoint = (dialPoint + (ticks * directionMod)) % 100;
-
-            return (dialPoint < 0) ? 100 + dialPoint : dialPoint;
-        }
-
         public static void Run(int part, string input) {
             switch (part) {
                 case 1:
@@ -36,40 +22,47 @@ namespace AoC26
         }
 
         public static void Part1(string input) {
-            string[] instructions = input.Split("\r\n");
-            int dialPoint = 50;
-            int password = 0;
 
-            for (int i = 0; i < instructions.Length; i++) {
-                dialPoint = RotateDial(dialPoint, int.Parse(instructions[i][1..]), GetRotation(instructions[i]));
+            var IDs = AocLib.parseInputToInt(input, "\r\n");
 
-                if (dialPoint == 0) {
-                    password++;
+            Dictionary<int, int> ID_amounts = [] ;
+
+            foreach (var ID in IDs) {
+                if (ID_amounts.ContainsKey(ID)) {
+                    ID_amounts[ID]++;
+                    continue;
                 }
-            }
 
-            AocLib.Print($"The password for Part 1: {password}");
+                ID_amounts.Add(ID, 1);
+            }                                 
 
-        }
+            List<int> topIDs = [-1,-1,-1];
+            List<int> topAmts = [0,0,0];
 
-        public static void Part2(string input) {
-            string[] instructions = input.Split("\r\n");
-            int dialPoint = 50;
-            int password = 0;
-
-            for (int i = 0; i < instructions.Length; i++) {
-                int rotation = GetRotation(instructions[i]);
-                int numTicks = int.Parse(instructions[i][1..]);
-
-                for (int tickProgress = 0; tickProgress < numTicks; tickProgress++) {
-                    dialPoint = RotateDial(dialPoint, 1, rotation);
-                    if (dialPoint == 0) {
-                        password++;
+            foreach (var (ID, amounts) in ID_amounts) {
+                for (int i = 0; i < topIDs.Count; i++) {
+                    if (amounts > topAmts[i]) {
+                        topAmts.Insert(i, amounts);
+                        topAmts.RemoveAt(3);
+                        topIDs.Insert(i, ID);
+                        topIDs.RemoveAt(3);
+                        break;
                     }
                 }
             }
 
-            AocLib.Print($"The password for Part 2: {password}");
+
+
+
+                       
+
+            AocLib.Print($"The ID Multiplied for Part 1: {topIDs[0] * topIDs[1] * topIDs[2]}");
+
+        }
+
+        public static void Part2(string input) {           
+
+            
 
         }
 

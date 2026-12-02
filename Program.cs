@@ -25,7 +25,7 @@ namespace AoC26
             //config for each day
             string day = "01";
             int part = 1;
-            bool useRealData = false;
+            bool useRealData = true;
             //
 
             //Console.WriteLine(Path.GetFullPath(@"..\..\..\inputs\"));
