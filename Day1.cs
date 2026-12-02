@@ -60,9 +60,37 @@ namespace AoC26
 
         }
 
-        public static void Part2(string input) {           
+        public static void Part2(string input) {
 
-            
+            var IDs = AocLib.parseInputToInt(input, "\r\n");
+
+            Dictionary<int, int> ID_amounts = [];
+
+            foreach (var ID in IDs) {
+                if (ID_amounts.ContainsKey(ID)) {
+                    ID_amounts[ID]++;
+                    continue;
+                }
+
+                ID_amounts.Add(ID, 1);
+            }
+
+            List<int> smallIDs = [-1, -1, -1];
+            List<int> smallAmts = [int.MaxValue, int.MaxValue, int.MaxValue];
+
+            foreach (var (ID, amounts) in ID_amounts) {
+                for (int i = 0; i < smallIDs.Count; i++) {
+                    if (amounts < smallAmts[i]) {
+                        smallAmts.Insert(i, amounts);
+                        smallAmts.RemoveAt(3);
+                        smallIDs.Insert(i, ID);
+                        smallIDs.RemoveAt(3);
+                        break;
+                    }
+                }
+            }
+
+            AocLib.Print($"The ID Multiplied for Part 2: {smallIDs[0] * smallIDs[1] * smallIDs[2]}");
 
         }
 
