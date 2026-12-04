@@ -23,8 +23,8 @@ namespace AoC26
 
         static void Main(string[] args) {
             //config for each day
-            string day = "01";
-            int part = 2;
+            string day = "02";
+            int part = 1;
             bool useRealData = true;
             //
 
@@ -41,7 +41,7 @@ namespace AoC26
 
             var startTime = System.DateTime.Now;
             //Change each day
-            Day1.Run(part, GetInput(day, useRealData));
+            Day2.Run(part, GetInput(day, useRealData));
             //
 
             AocLib.Print($"\n{seperator}Took {System.DateTime.Now - startTime} to complete.\n{seperator}");
