@@ -26,8 +26,11 @@ namespace AoC26
             //config for each day
             string day = "03";
             int part = 1;
-            bool useRealData = false;
-            string testSubPart = ""; // "" for nothing
+            bool useRealData = true;
+            string[] testSubPart = ["A","B","C","D","E"]; // [""] for nothing
+            
+
+            
             //
 
             //Console.WriteLine(Path.GetFullPath(@"..\..\..\inputs\"));
@@ -42,9 +45,12 @@ namespace AoC26
             AocLib.Print(header);
 
             var startTime = System.DateTime.Now;
-            //Change each day
-            Day3.Run(part, GetInput(day, useRealData, testSubPart));
-            //
+            foreach (string subPart in testSubPart) {
+                //Change each day
+                Day3.Run(part, GetInput(day, useRealData, subPart));
+                //
+                if (useRealData) break;
+            }
 
             AocLib.Print($"\n{seperator}Took {System.DateTime.Now - startTime} to complete.\n{seperator}");
 
