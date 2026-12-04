@@ -25,9 +25,10 @@ namespace AoC26
         static void Main(string[] args) {
             //config for each day
             string day = "03";
-            int part = 1;
+            int part = 2;
             bool useRealData = true;
-            string[] testSubPart = ["A","B","C","D","E"]; // [""] for nothing
+            //string[] testSubPart = ["A","B","C","D","E"]; // [""] for nothing
+            string[] testSubPart = ["1","2","3","4","5","6","7","8"]; // [""] for nothing
             
 
             
