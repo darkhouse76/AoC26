@@ -22,7 +22,22 @@ namespace AoC26
         }
 
         public static void Part1(string input) {
+            var treeMap = AocLib.ParseSimpleCharMap(input);            
 
+            //int maxCol = treeMap.GetLength(0);
+            //int maxRow = treeMap.GetLength(1);
+
+            int searchCol = (int)Math.Ceiling((float)treeMap.GetLength(0) / 2);
+            int searchRow = (int)Math.Ceiling((float)treeMap.GetLength(1) / 2);            
+
+
+            var searchTrees = AocLib.Map.FindAll(treeMap, '#');
+            searchTrees.RemoveAll(tree => (tree.x > searchCol || tree.y > searchRow));
+
+
+
+            
+                        
 
         }
 

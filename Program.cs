@@ -43,7 +43,7 @@ namespace AoC26
 
             var startTime = System.DateTime.Now;
             //Change each day
-            Day2.Run(part, GetInput(day, useRealData, testSubPart));
+            Day3.Run(part, GetInput(day, useRealData, testSubPart));
             //
 
             AocLib.Print($"\n{seperator}Took {System.DateTime.Now - startTime} to complete.\n{seperator}");
