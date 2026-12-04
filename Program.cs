@@ -24,10 +24,10 @@ namespace AoC26
 
         static void Main(string[] args) {
             //config for each day
-            string day = "02";
-            int part = 2;
-            bool useRealData = true;
-            string testSubPart = "3"; // "" for nothing
+            string day = "03";
+            int part = 1;
+            bool useRealData = false;
+            string testSubPart = ""; // "" for nothing
             //
 
             //Console.WriteLine(Path.GetFullPath(@"..\..\..\inputs\"));
