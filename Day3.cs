@@ -54,7 +54,7 @@ namespace AoC26
 
 
             var searchTrees = AocLib.Map.FindAll(treeMap, '#');
-            searchTrees.RemoveAll(tree => (tree.x > searchCol || tree.y > searchRow));
+            //searchTrees.RemoveAll(tree => (tree.x > searchCol || tree.y > searchRow));
 
             int totalSquares = 0;
             foreach (var tree in searchTrees) {
